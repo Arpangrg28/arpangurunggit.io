@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arpan Gurung | Data Science Student</title>
+<meta name="description" content="Portfolio of Arpan Gurung, undergraduate Data Science student at The British College, Kathmandu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F7FA; --ink:#171A21; --muted:#5B6270; --line:#DDE0E7; --accent:#2F5BFF; --accent-soft:#E6ECFF;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Instrument Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#12141A; --ink:#ECEEF3; --muted:#9AA1B0; --line:#2A2E39; --accent:#7C9BFF; --accent-soft:#1D2440}
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.5rem}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;gap:1rem}
+.brand{font:700 1.05rem var(--display);text-decoration:none}
+nav ul{display:flex;gap:1.4rem;list-style:none;padding:0;font-size:.95rem}
+nav ul a{text-decoration:none;color:var(--muted);transition:color .2s}
+nav ul a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding:6.5rem 0 5rem}
+.hero h1{font:700 clamp(2.8rem,8.5vw,6rem)/1 var(--display);letter-spacing:-.035em;max-width:14ch}
+.hero p{margin-top:1.6rem;max-width:34rem;font-size:1.2rem;color:var(--muted)}
+.cta{display:flex;gap:.8rem;margin-top:2.2rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.75rem 1.4rem;border-radius:999px;font-weight:600;font-size:.97rem;text-decoration:none;border:1.5px solid var(--ink);transition:background .2s,color .2s,border-color .2s}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.chart{margin-top:4rem;width:100%;height:auto;display:block}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .line{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s .3s cubic-bezier(.4,0,.2,1) forwards}
+.chart .area{fill:var(--accent-soft);opacity:0;animation:fade 1s 2s forwards}
+.chart .dot{fill:var(--bg);stroke:var(--accent);stroke-width:3;opacity:0;animation:fade .4s 2.3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+
+/* sections */
+section{padding:4.5rem 0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:11rem 1fr;gap:2rem}
+h2{font:700 1.5rem var(--display);letter-spacing:-.01em;position:sticky;top:80px;align-self:start}
+.row>div>p+p{margin-top:1rem}
+.lead{font-size:1.25rem;line-height:1.55}
+
+/* timeline */
+.tl{border-left:2px solid var(--line);padding-left:1.6rem;position:relative}
+.tl::before{content:"";position:absolute;left:-7px;top:.55rem;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.tl h3{font:600 1.2rem var(--display)}
+.tl .meta{color:var(--muted);font-size:.95rem;margin:.2rem 0 .8rem}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:2rem}
+.skills h3{font:600 1rem var(--display);margin-bottom:.7rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0}
+.chips li{padding:.3rem .85rem;border-radius:999px;background:var(--accent-soft);font-size:.92rem;font-weight:500}
+
+/* projects */
+.proj{display:block;padding:1.5rem 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding-left .25s}
+.proj:first-child{padding-top:0}
+.proj:hover{padding-left:.8rem}
+.proj:hover h3{color:var(--accent)}
+.proj h3{font:600 1.25rem var(--display);transition:color .2s}
+.proj p{color:var(--muted);margin-top:.3rem}
+
+/* contact */
+.mail{font:700 clamp(1.5rem,4.5vw,2.6rem)/1.15 var(--display);letter-spacing:-.02em;word-break:break-all;text-decoration:none;border-bottom:3px solid var(--accent)}
+.mail:hover{color:var(--accent)}
+.links{display:flex;gap:1.6rem;margin-top:1.8rem;flex-wrap:wrap}
+.links a{color:var(--muted);text-decoration:underline;text-underline-offset:4px}
+.links a:hover{color:var(--ink)}
+footer{padding:2.5rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+
+@media (max-width:720px){
+  .row{grid-template-columns:1fr;gap:1.2rem}
+  h2{position:static}
+  nav ul{gap:1rem;font-size:.88rem}
+  .hero{padding:4rem 0 3rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .chart .line{animation:none;stroke-dashoffset:0}
+  .chart .area,.chart .dot{animation:none;opacity:1}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Arpan Gurung</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <div class="wrap">
+      <h1>Arpan Gurung</h1>
+      <p>Data science student turning messy numbers into clear stories, and leading teams while I do it.</p>
+      <div class="cta">
+        <a class="btn primary" href="#contact">Get in touch</a>
+        <a class="btn ghost" href="#projects">View projects</a>
+      </div>
+      <!-- Rising data line: the one animated moment on the page -->
+      <svg class="chart" viewBox="0 0 900 220" role="img" aria-label="A line chart trending upward">
+        <g class="grid"><line x1="0" y1="55" x2="900" y2="55"/><line x1="0" y1="110" x2="900" y2="110"/><line x1="0" y1="165" x2="900" y2="165"/></g>
+        <path class="area" d="M0 190 L110 170 L220 178 L330 135 L440 142 L550 96 L660 104 L770 52 L880 30 L880 220 L0 220 Z"/>
+        <path class="line" pathLength="1" d="M0 190 L110 170 L220 178 L330 135 L440 142 L550 96 L660 104 L770 52 L880 30"/>
+        <circle class="dot" cx="880" cy="30" r="7"/>
+      </svg>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="wrap row">
+      <h2>About</h2>
+      <div>
+        <p class="lead">I’m an undergraduate Data Science student at The British College, Kathmandu, studying for a Keele University degree.</p>
+        <p>I’m at the start of my career and eager to apply what I learn to real problems. I communicate clearly, bring a creative perspective to problem solving, and enjoy leading and working in teams.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap row">
+      <h2>Education</h2>
+      <div class="tl">
+        <h3>BSc (Hons) Data Science</h3>
+        <p class="meta">The British College, Kathmandu, Nepal &nbsp;|&nbsp; Awarded by Keele University, UK &nbsp;|&nbsp; 2024 to 2027</p>
+        <p>Three-year undergraduate programme covering statistics, programming, data analysis and machine learning.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap row">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div>
+          <h3>Personal</h3>
+          <ul class="chips"><li>Communication</li><li>Creative thinking</li><li>Leadership</li><li>Teamwork</li></ul>
+        </div>
+        <div>
+          <h3>Technical</h3>
+          <ul class="chips"><li>Python</li><li>SQL</li><li>Data visualisation</li><li>Statistics</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap row">
+      <h2>Projects</h2>
+      <div>
+        <a class="proj" href="https://github.com/yourusername/project-one">
+          <h3>Project one</h3>
+          <p>One sentence on the question you asked, the data you used and what you found.</p>
+        </a>
+        <a class="proj" href="https://github.com/yourusername/project-two">
+          <h3>Project two</h3>
+          <p>One sentence on the tools you used and the result you got.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap row">
+      <h2>Contact</h2>
+      <div>
+        <p style="margin-bottom:1rem">Open to internships, collaborations and conversations.</p>
+        <a class="mail" href="mailto:arpangrg85@gmail.com">arpangrg85@gmail.com</a>
+        <div class="links">
+          <a href="https://github.com/Arpangrg28">GitHub</a>
+          <a href="https://linkedin.com/in/yourusername">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer># Arpan Gurung | Portfolio
+
+My personal portfolio website, built with plain HTML and CSS and hosted on GitHub Pages.
+
+Live site: https://arpangrg28.github.io/arpangurunggit.io/
+
+  <div class="wrap">© <span id="yr">2026</span> Arpan Gurung</div>
+</footer>
+
+<script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
+</body>
+</html>
+
